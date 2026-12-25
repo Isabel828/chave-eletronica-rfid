@@ -1,17 +1,17 @@
-# Chave eletrônica com RFID — EmbarcaTech
+## Chave eletrônica com RFID — EmbarcaTech
 
 Projeto acadêmico em C para Raspberry Pi Pico, com leitura de cartões RFID MFRC522, display OLED SSD1306, LEDs de status, buzzers e servo motor para simulação de controle de acesso.
 
-## Funcionalidades
+### Funcionalidades
 - Leitura do UID de cartões RFID e comparação com usuários cadastrados.
 - Feedback de acesso autorizado ou negado via OLED, LEDs e sinal sonoro.
 - Acionamento de servo para simular abertura da trava.
 - Cadastro de até dez usuários via botão físico (armazenamento em memória, sem persistência).
 
-## Tecnologias
+### Tecnologias
 C, Raspberry Pi Pico SDK, CMake, SPI, I2C, PWM, MFRC522 e SSD1306.
 
-## Organização
+### Organização
 - `src/main/`: lógica da aplicação.
 - `src/rfid/`: leitura RFID.
 - `src/display/`: mensagens no OLED.
@@ -19,11 +19,23 @@ C, Raspberry Pi Pico SDK, CMake, SPI, I2C, PWM, MFRC522 e SSD1306.
 - `inc/`: suporte ao SSD1306.
 - `CMakeLists.txt`: configuração de compilação.
 
-## Compilação
-Requer Pico SDK, compilador ARM e CMake configurados. A compilação e o funcionamento no hardware não foram verificados nesta revisão.
+### Compilação
+Requer Pico SDK, toolchain ARM e CMake.
 
-## Observações de segurança
-Os UIDs de cartões não são autenticação forte, pois podem ser clonados. O projeto é educacional e não deve ser usado como fechadura de segurança real sem medidas adicionais. O UID previamente definido no código foi substituído por um valor ilustrativo para evitar divulgar identificadores de acesso.
+```bash
+mkdir build && cd build
+cmake ..
+make
+```
 
-## Créditos
-Projeto acadêmico de sistemas embarcados. Preserve os créditos dos colaboradores e das bibliotecas utilizadas.
+Grave o arquivo `chave_eletronica_rfid.uf2` gerado na placa em modo BOOTSEL.
+
+### Observações de segurança
+Os UIDs de cartões não são autenticação forte, pois podem ser clonados. O projeto é educacional e não deve ser usado como fechadura de segurança real sem medidas adicionais. Os UIDs cadastrados no código são ilustrativos.
+
+### Contexto e créditos
+Projeto acadêmico da residência EmbarcaTech. Driver MFRC522 e suporte ao SSD1306 baseados em bibliotecas de código aberto.
+
+### Autora
+
+Isabel Conceição Sousa · [LinkedIn](https://www.linkedin.com/in/isabel-sousa-49b588197) · [GitHub](https://github.com/Isabel828)
