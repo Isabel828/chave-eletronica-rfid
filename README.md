@@ -2,6 +2,8 @@
 
 Projeto acadêmico em C para Raspberry Pi Pico, com leitura de cartões RFID MFRC522, display OLED SSD1306, LEDs de status, buzzers e servo motor para simulação de controle de acesso.
 
+<img src="docs/arquitetura.png" alt="Diagrama de arquitetura da chave eletrônica RFID" width="820">
+
 ### Funcionalidades
 - Leitura do UID de cartões RFID e comparação com usuários cadastrados.
 - Feedback de acesso autorizado ou negado via OLED, LEDs e sinal sonoro.
